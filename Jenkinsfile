@@ -1,26 +1,25 @@
 pipeline {
     agent any
 
-    stages {
-        stage('Build & Tag Docker Image') {
-            steps {
-                script {
-                    dir('src') {
+    environment {
+        DOCKER_IMAGE = "amarnathkv/cartservice"
+        IMAGE_TAG = "${BUILD_NUMBER}"
+    }
 
-                    withDockerRegistry(credentialsId: 'docker-cred', toolName: 'docker') {
-                        sh "docker build -t amarnathkv/cartservice:${BUILD_NUMBER} ."
-                    }
-                        }
+    stages {
+
+        stage('Build Docker Image') {
+            steps {
+                dir('src') {
+                    sh "docker build -t ${DOCKER_IMAGE}:${IMAGE_TAG} ."
                 }
             }
         }
-        
+
         stage('Push Docker Image') {
             steps {
-                script {
-                    withDockerRegistry(credentialsId: 'docker-cred', toolName: 'docker') {
-                        sh "docker push amarnathkv/cartservice:${BUILD_NUMBER} "
-                    }
+                withDockerRegistry(credentialsId: 'docker-cred', toolName: 'docker') {
+                    sh "docker push ${DOCKER_IMAGE}:${IMAGE_TAG}"
                 }
             }
         }
