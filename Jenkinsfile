@@ -1,8 +1,8 @@
 pipeline {
     agent any
     environment{
-        DOCKER_IMAGE = 'amarnathkv/frontendservice'
-        IMAGE_TAG = ${BUILD_NUMEBR}
+        DOCKER_IMAGE = "amarnathkv/frontendservice"
+        IMAGE_TAG = "${BUILD_NUMEBR}"
     }
 
     stages {
