@@ -28,7 +28,7 @@ spec:
               - ALL
           privileged: false
           readOnlyRootFilesystem: true
-        image: amarnathkv/emailservice:${BUILD_NUMBER}
+        image: amarnathkv/emailservice:latest
         ports:
         - containerPort: 8080
         env:
@@ -81,7 +81,7 @@ spec:
       serviceAccountName: default
       containers:
         - name: server
-          image: amarnathkv/checkoutservice:${BUILD_NUMBER}
+          image: amarnathkv/checkoutservice:latest
           ports:
           - containerPort: 5050
           readinessProbe:
@@ -143,7 +143,7 @@ spec:
       terminationGracePeriodSeconds: 5
       containers:
       - name: server
-        image: amarnathkv/recommendationservice:${BUILD_NUMBER}
+        image: amarnathkv/recommendationservice:latest
         ports:
         - containerPort: 8080
         readinessProbe:
@@ -200,7 +200,7 @@ spec:
       serviceAccountName: default
       containers:
         - name: server
-          image: amarnathkv/frontend:${BUILD_NUMBER}
+          image: amarnathkv/frontend:latest
           ports:
           - containerPort: 8080
           readinessProbe:
@@ -297,7 +297,7 @@ spec:
       terminationGracePeriodSeconds: 5
       containers:
       - name: server
-        image: amarnathkv/paymentservice:${BUILD_NUMBER}
+        image: amarnathkv/paymentservice:latest
         ports:
         - containerPort: 50051
         env:
@@ -349,7 +349,7 @@ spec:
       terminationGracePeriodSeconds: 5
       containers:
       - name: server
-        image: amarnathkv/productcatalogservice:${BUILD_NUMBER}
+        image: amarnathkv/productcatalogservice:latest
         ports:
         - containerPort: 3550
         env:
@@ -401,7 +401,7 @@ spec:
       terminationGracePeriodSeconds: 5
       containers:
       - name: server
-        image: amarnathkv/cartservice:${BUILD_NUMBER}
+        image: amarnathkv/cartservice:latest
         ports:
         - containerPort: 7070
         env:
@@ -465,7 +465,7 @@ spec:
               - ALL
           privileged: false
           readOnlyRootFilesystem: true
-        image: amarnathkv/loadgenerator:${BUILD_NUMBER}
+        image: amarnathkv/loadgenerator:latest
         env:
         - name: FRONTEND_ADDR
           value: "frontend:80"
@@ -496,7 +496,7 @@ spec:
       terminationGracePeriodSeconds: 5
       containers:
       - name: server
-        image: amarnathkv/currencyservice:${BUILD_NUMBER}
+        image: amarnathkv/currencyservice:latest
         ports:
         - name: grpc
           containerPort: 7000
@@ -548,7 +548,7 @@ spec:
       serviceAccountName: default
       containers:
       - name: server
-        image: amarnathkv/shippingservice:${BUILD_NUMBER}
+        image: amarnathkv/shippingservice:latest
         ports:
         - containerPort: 50051
         env:
@@ -654,7 +654,7 @@ spec:
       terminationGracePeriodSeconds: 5
       containers:
       - name: server
-        image: amarnathkv/adservice:${BUILD_NUMBER}
+        image: amarnathkv/adservice:latest
         ports:
         - containerPort: 9555
         env:
