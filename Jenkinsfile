@@ -18,7 +18,7 @@ pipeline {
 
         stage('Push Docker Image') {
             steps {
-                withDockerRegistry(credentialsId: 'docker-cred', toolName: 'docker') {
+                withDockerRegistry(credentialsId: 'docker-cred',  url: 'https://index.docker.io/v1/') {
                     sh "docker push ${DOCKER_IMAGE}:${IMAGE_TAG}"
                 }
             }
