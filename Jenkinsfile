@@ -8,10 +8,8 @@ pipeline {
     stages {
         stage('Build Docker Image') {
         steps {
-            dir('src') {
-                sh "docker build -t ${DOCKER_IMAGE}:${IMAGE_TAG} ."
+                    sh "docker build -t ${DOCKER_IMAGE}:${IMAGE_TAG} ."
             }
-        }
     }
         
         stage('Push Docker Image') {
